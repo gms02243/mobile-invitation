@@ -51,8 +51,8 @@ export const weddingData = {
     address: "서울특별시 강남구 테헤란로 322",
     detailAddress: "한신인터밸리24빌딩 4층",
     tel: "02-564-0100",
-    lat: 37.5031, // 아펠가모 선릉 위도
-    lng: 127.0483, // 아펠가모 선릉 경도
+    lat: 37.5029975, // 네이버 지도 아펠가모 선릉 장소 좌표
+    lng: 127.0465038,
     mapUrl: "https://map.naver.com/p/entry/place/868917441?c=19.25,0,0,0,dh&placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202608151341%26locale%3Dko%26svcName%3Dmap_pcv5",
     transport: [
       { type: "지하철", icon: "fa-train-subway", color: "#2B90D9", text: "2호선 및 수인분당선 선릉역 4번 출구 도보 1분\n(IBK기업은행 지나 맥도날드 건물 4층)" },

@@ -546,55 +546,118 @@ body {
 .navi-map-wrapper {
   margin-bottom: 26px;
 }
-/* 정적 지도 캡처 링크 */
-.static-map-link {
-  display: block;
+.naver-map-frame {
   width: 100%;
   height: 280px;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--car-border);
   position: relative;
-  text-decoration: none;
+  background: #F8F6F0;
 }
-.static-map-img {
+.naver-map {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transform: scale(1.28) translate(-2%, -10.8%);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  touch-action: none;
 }
-.static-map-link:hover .static-map-img {
-  transform: scale(1.32) translate(-2%, -10.8%);
+.naver-map img {
+  pointer-events: auto;
 }
-.map-overlay-button {
+.wedding-map-marker {
+  position: relative;
+  width: 36px;
+  height: 40px;
+  pointer-events: none;
+}
+.wedding-map-marker-label {
   position: absolute;
-  bottom: 16px;
+  bottom: 50px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.95);
+  padding: 10px 15px;
+  border: 1px solid rgba(200, 169, 126, 0.4);
+  border-radius: 12px;
+  background: #FFF;
   color: var(--wedding-text);
-  padding: 10px 22px;
-  border-radius: 30px;
+  box-shadow: 0 4px 16px rgba(62, 58, 57, 0.14);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.wedding-map-marker-pin {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #FFF;
+  border-radius: 50% 50% 50% 0;
+  background: var(--wedding-accent);
+  box-shadow: 0 3px 10px rgba(62, 58, 57, 0.2);
+  transform: rotate(-45deg);
+}
+.wedding-map-marker-pin::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #FFF;
+}
+.naver-map-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+  background: #F8F6F0;
+  font-size: 14px;
+  z-index: 1;
+}
+.naver-map-status i {
+  color: var(--wedding-accent);
+  font-size: 26px;
+}
+.naver-map-status span {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #777;
+}
+.map-directions {
+  margin-top: 12px;
+  padding: 13px 12px;
+  border-radius: 12px;
   font-size: 14px;
   font-weight: 600;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-  border: 1px solid rgba(0,0,0,0.05);
-  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-  white-space: nowrap;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: background 0.2s;
 }
-.static-map-link:hover .map-overlay-button {
-  background: #fff;
-  transform: translateX(-50%) translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+.naver-map-directions {
+  background: #03C75A;
+  color: #FFF;
 }
-.map-overlay-button i {
-  color: var(--wedding-accent);
-  font-size: 16px;
+.naver-map-directions:hover {
+  background: #02B351;
+}
+.kakao-map-directions {
+  background: #FEE500;
+  color: #191919;
+}
+.kakao-map-directions:hover {
+  background: #F2D900;
+}
+.map-directions:focus-visible {
+  outline: 2px solid var(--wedding-text);
+  outline-offset: 3px;
 }
 
 /* 교통 상세 안내 리스트 */
@@ -894,6 +957,54 @@ body {
 .btn-copy-account:hover {
   background-color: #EFEBE4;
   color: var(--wedding-text);
+}
+
+/* 화환 사양 안내 */
+.no-flowers-section {
+  background-color: #F8F6F0;
+  padding: 0 24px 32px !important;
+}
+.no-flowers-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.no-flowers-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: rgba(200, 169, 126, 0.12);
+  border-radius: 50%;
+  margin-bottom: 4px;
+  color: var(--wedding-accent);
+  font-size: 20px;
+}
+.flowers-icon-sub {
+  position: absolute;
+  font-size: 10px;
+  bottom: 8px;
+  right: 8px;
+  color: #b5945a;
+  opacity: 0.7;
+}
+.no-flowers-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--wedding-text);
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+.no-flowers-desc {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.8;
+  text-align: center;
+  margin: 0;
 }
 
 /* 청첩장 링크 공유하기 하단 푸터 스타일 */

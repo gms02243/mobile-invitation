@@ -2,13 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import './index.css';
 import { weddingData } from './data';
 import weddingMainImg from './assets/main.jpg';
-import mapCustomImg from './assets/map_custom.jpg';
-
-declare global {
-  interface Window {
-    naver?: any;
-  }
-}
+import NaverMap from './NaverMap';
 
 export default function App() {
   const [scrollY, setScrollY] = useState(0);
@@ -418,16 +412,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* 고해상도 정적 지도 캡처 이미지 (클릭 시 네이버 지도 이동) */}
-            <div className="navi-map-wrapper">
-              <a href={weddingData.location.mapUrl} target="_blank" rel="noopener noreferrer" className="static-map-link">
-                <img src={mapCustomImg} alt="오시는 길 지도" className="static-map-img" />
-                <div className="map-overlay-button">
-                  <i className="fa-solid fa-map-location-dot"></i>
-                  <span>네이버 지도로 길찾기</span>
-                </div>
-              </a>
-            </div>
+            {/* 네이버 지도 API 및 길찾기 */}
+            <NaverMap />
 
             {/* 상세 교통편 안내 */}
             <div className="transport-list">
@@ -447,7 +433,7 @@ export default function App() {
         </section>
 
         {/* 7. 마음 전하실 곳 (처음부터 열려있는 직관적 계좌 안내) */}
-        <section className="section" style={{ backgroundColor: '#F8F6F0', paddingBottom: '100px' }}>
+        <section className="section" style={{ backgroundColor: '#F8F6F0', paddingBottom: '36px' }}>
           <h2 className="serif-title">마음 전하실 곳</h2>
           <p className="serif-text" style={{ marginBottom: '30px', color: '#666', fontSize: '14px' }}>
             참석이 어려우신 분들을 위해<br />
@@ -663,6 +649,21 @@ export default function App() {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        {/* 화환 사양 안내 */}
+        <section className="section no-flowers-section">
+          <div className="no-flowers-inner">
+            <div className="no-flowers-icon">
+              <i className="fa-solid fa-ban"></i>
+              <i className="fa-solid fa-seedling flowers-icon-sub"></i>
+            </div>
+            <h2 className="serif-title" style={{ fontSize: '18px', marginBottom: '4px' }}>화환은 정중히 사양합니다</h2>
+            <p className="serif-text" style={{ fontSize: '13px', color: '#888', marginBottom: '0' }}>
+              마음만으로도 충분히 행복합니다.<br />
+              따뜻한 축하의 마음으로 함께해 주세요.
+            </p>
           </div>
         </section>
 
