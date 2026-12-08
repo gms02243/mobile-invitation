@@ -282,7 +282,7 @@ export default function App() {
               </div>
               <div className="cal-date-badge">
                 <i className="fa-solid fa-heart" style={{ color: 'var(--wedding-accent)', fontSize: '12px' }}></i>
-                <span>1월 16일 토요일 오후 14:00</span>
+                <span>1월 16일 토요일 오후 2시</span>
               </div>
             </div>
 

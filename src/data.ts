@@ -44,7 +44,7 @@ export const weddingData = {
     ],
   },
   date: "2027-01-16T14:00:00",
-  dateDisplay: "2027년 1월 16일 토요일, 오후 14시 00분",
+  dateDisplay: "2027년 1월 16일 토요일, 오후 2시",
   location: {
     name: "아펠가모 선릉 4층",
     building: "한신인터밸리24빌딩",
